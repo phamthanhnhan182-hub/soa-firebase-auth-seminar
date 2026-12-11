@@ -1,0 +1,22 @@
+{
+  "name": "soa-attend-firebase-auth",
+  "version": "1.0.0",
+  "description": "Seminar SOA - Firebase Authentication: ung dung diem danh lop hoc (Email/Password, Google Sign-In, JWT verification, NodeJS + FastAPI)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "npm install && node server.js",
+    "set-role": "node scripts/set-role.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.1",
+    "express": "^5.2.1",
+    "firebase-admin": "^14.4.0"
+  }
+}

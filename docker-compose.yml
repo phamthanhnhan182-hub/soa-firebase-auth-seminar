@@ -1,0 +1,26 @@
+# Chạy toàn bộ hệ thống bằng 1 lệnh:   docker compose up --build
+#   - Web + API điểm danh (NodeJS):  http://localhost:3000
+#   - API thống kê (FastAPI):        http://localhost:8000/docs
+services:
+  node-api:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - attend-data:/app/data          # giữ dữ liệu điểm danh khi khởi động lại
+  fastapi:
+    build: ./fastapi-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_API_URL: http://node-api:3000   # gọi NodeJS qua mạng nội bộ của Docker
+    depends_on:
+      - node-api
+volumes:
+  attend-data:
